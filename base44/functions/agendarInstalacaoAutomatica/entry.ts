@@ -44,8 +44,8 @@ export default async function(req) {
     const dataInstalacao = startDateTime.toISOString().split('T')[0];
     await base44.asServiceRole.entities.Projeto.update(projetoId, {
       google_calendar_event_id: eventId,
+      // A etapa do projeto não muda aqui: a data prevista é só uma reserva na agenda
       data_instalacao: dataInstalacao,
-      status: 'instalacao_agendada',
       sync_origem: 'app'
     });
 
