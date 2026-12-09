@@ -597,9 +597,12 @@ function UCTecnicoTab({ uc, resumoTec, saveUC, saveResumo, canEdit, preProjeto, 
 
   // Pré-preencher com dados extraídos do pré-projeto se UC ainda não tiver dados
   const dadosIniciais = () => {
-    if (uc && Object.keys(uc).length > 1) return uc;
+    // Contato do titular: sem valor na UC, usa o que o vendedor preencheu no cadastro
+    const contato = Object.fromEntries(["cpf", "telefone", "email"].map(k => [k, uc?.[k] || projeto?.[k] || preProjeto?.[k] || ""]));
+    if (uc && Object.keys(uc).length > 1) return { ...uc, ...contato };
     const de = preProjeto?.dados_extraidos || {};
     return {
+      ...contato,
       numero_uc: uc?.numero_uc || de.numero_uc || "",
       titular: uc?.titular || de.titular || preProjeto?.nome_cliente || "",
       concessionaria: uc?.concessionaria || de.concessionaria || "EDP",
@@ -609,7 +612,8 @@ function UCTecnicoTab({ uc, resumoTec, saveUC, saveResumo, canEdit, preProjeto, 
       cep: uc?.cep || de.cep || "",
       tipo_ligacao: uc?.tipo_ligacao || de.tipo_ligacao || "",
       situacao_padrao: uc?.situacao_padrao || "",
-      ...(uc || {})
+      ...(uc || {}),
+      ...contato
     };
   };
 
