@@ -213,7 +213,7 @@ export default function Projetos() {
   const allItems = [
     ...prePendentes.map(pp => ({ ...pp, _tipo: "pre_projeto" })),
     ...projetos.map(p => ({ ...p, _tipo: "projeto" }))
-  ];
+  ].sort((a, b) => new Date(b.created_date) - new Date(a.created_date));
 
   const matchesSearch = (item, query) => {
     if (!query) return true;
