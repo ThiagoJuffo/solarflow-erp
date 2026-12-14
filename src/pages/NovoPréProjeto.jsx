@@ -260,7 +260,7 @@ export default function NovoPréProjeto() {
         pre_projeto_id: preProjeto.id,
         numero_uc: extraido.numero_uc,
         titular: extraido.titular || form.nome_cliente,
-        cpf: form.cpf,
+        cpf: extraido.cpf_extraido || form.cpf,
         telefone: form.telefone,
         email: form.email,
         endereco: extraido.endereco,
