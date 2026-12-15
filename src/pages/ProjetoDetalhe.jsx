@@ -7,6 +7,7 @@ import StatusTimeline from "../components/projeto/StatusTimeline";
 import DossieChecklist from "../components/projeto/DossieChecklist";
 import ProtocoloCard from "../components/projeto/ProtocoloCard";
 import safeUrl from "@/lib/safeUrl";
+import PotenciaPicoField from "../components/projeto/PotenciaPicoField";
 import {
   ChevronLeft, Sun, MapPin, Zap, FileText, Camera, Package,
   Settings, Eye, EyeOff, CheckCircle, AlertTriangle, Loader2,
@@ -779,10 +780,7 @@ function UCTecnicoTab({ uc, resumoTec, saveUC, saveResumo, canEdit, preProjeto, 
                 <p className="text-white text-sm font-medium">{preProjeto.modulo_marca_modelo || "—"}</p>
                 <p className="text-slate-500 text-xs mt-0.5">Qtd: {preProjeto.modulo_quantidade || "—"}</p>
               </div>
-              <div className="bg-slate-800/60 rounded-xl p-3">
-                <p className="text-slate-400 text-xs mb-1">Potência pico</p>
-                <p className="text-white text-sm font-medium">{preProjeto.potencia_pico_kwp ? `${preProjeto.potencia_pico_kwp} kWp` : "—"}</p>
-              </div>
+              <PotenciaPicoField key={preProjeto.id} preProjeto={preProjeto} podeEditar={canEdit || canConfirmarEquipamentos} />
               <div className="bg-slate-800/60 rounded-xl p-3">
                 <p className="text-slate-400 text-xs mb-1">kWh prometidos</p>
                 <p className="text-white text-sm font-medium">{preProjeto.kwh_prometidos ? `${preProjeto.kwh_prometidos} kWh/mês` : "—"}</p>
