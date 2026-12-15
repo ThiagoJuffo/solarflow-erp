@@ -6,7 +6,7 @@ export default function PotenciaPicoField({ preProjeto, podeEditar }) {
   const [editando, setEditando] = useState(false);
   const [valor, setValor] = useState("");
   const [salvando, setSalvando] = useState(false);
-  const [atual, setAtual] = useState(preProjeto.potencia_pico_kwp);
+  const atual = preProjeto.potencia_pico_kwp;
 
   const numero = Number(String(valor).replace(",", "."));
   const valido = numero > 0;
@@ -15,7 +15,6 @@ export default function PotenciaPicoField({ preProjeto, podeEditar }) {
     setSalvando(true);
     await base44.entities.PreProjeto.update(preProjeto.id, { potencia_pico_kwp: numero });
     preProjeto.potencia_pico_kwp = numero;
-    setAtual(numero);
     setSalvando(false);
     setEditando(false);
   };

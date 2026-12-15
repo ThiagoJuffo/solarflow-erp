@@ -668,7 +668,7 @@ function UCTecnicoTab({ uc, resumoTec, saveUC, saveResumo, canEdit, preProjeto, 
               )}
             </h3>
             <div className="flex items-center gap-2">
-              {(!projeto?.equipamentos_confirmados || projeto?.status === "em_revisao") && canConfirmarEquipamentos && !editandoEq && (
+              {(canConfirmarEquipamentos || canEdit) && !editandoEq && (
                 <button
                   onClick={() => setEditandoEq(true)}
                   className="text-xs bg-slate-700 hover:bg-slate-600 text-slate-300 px-3 py-1.5 rounded-lg transition-all flex items-center gap-1"
